@@ -153,7 +153,7 @@ function buy(p){quip('buy',1);for(let i=0;i<26;i++)parts.push({conf:1,x:p.x,y:p.
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const HAPPY=['Ellerine sağlık!','Mis gibi!','Bir tane daha!','Taze taze!','Oh be!','Kokusu nefis!'],IMP=['Hadi ama!','Daha ne kadar?','Acıktım ya!','Sıra ilerlemiyor...'];
 const TUT=['Hoş geldun uşağum! Zıpkının yanında dur da bekle, balık kendi gelur.','Balığı ızgaraya at, bir balıktan iki ekmek çıkar! Ekmekleri tekneye bırak, paracuğu kasadan topla ha!','Para birikti mi da? Kesik çizgili kutunun yanına git, alttaki Satın al düğmesine bas. Bir balıkçı tutalum!','Sağ alttaki anahtar dükkânun defteridur. Önce çantayı büyüt, belun ağrımasun.'];
-const TIPS=['Dev balık görünce koş uşağum, kaçırma ha!','Müşteriyi bekletursan yıldızun düşer. Yıldız düşerse kimse gelmez, haberun olsun.','Paketli ekmek daha pahalıya gider, unutma ha!','Bir ızgara yetmez da, ikincisini düşün.','Kışın az gelurler ama sıcak ekmeğe çok para verurler.','Taşıyıcı tutmadan büyüyemezsun, iki elun var sonuçta!','Hamsi olmadan hayat olur mi? Olmaz da!','Bir şey alacaksan yanına git, düğmeye bas. Para kendi kendine gitmez, merak etme.','Üretim yukarıda, satış aşağıda. Yolu iyi öğren uşağum!','Müşteriler kalabalık gelur, tezgâhı dolu tut ha!','Usta Bıçak alursan bir balıktan daha çok ekmek çıkar.','Lokanta tabakta servis eder, paket istemez.','İhracata sadece paket gider. Açık ekmek gümrükten geçmez!','Kışın balığı doğrayıp tavada kızartıyoruz. Ekmek arası yine ekmek arası!','Fırını yakarsan ekmeği bakkaldan almazsun, kâr sana kalur.','Acele etme ama yavaş da olma, anladun mi?','TikTokçu görürsen üstüne yürü, kaçarlar. Kamera utangaçtur!','Köpek balığı gelursa zıpkının başına koş, korkut onu!','Fırtına çıkarsa kasadaki paraları hemen topla, uçar gider!'];
+const TIPS=['Dev balık görünce koş uşağum, kaçırma ha!','Müşteriyi bekletursan yıldızun düşer. Yıldız düşerse kimse gelmez, haberun olsun.','Paketli ekmek daha pahalıya gider, unutma ha!','Bir ızgara yetmez da, ikincisini düşün.','Kışın az gelurler ama sıcak ekmeğe çok para verurler.','Taşıyıcı tutmadan büyüyemezsun, iki elun var sonuçta!','Hamsi olmadan hayat olur mi? Olmaz da!','Bir şey alacaksan yanına git, düğmeye bas. Para kendi kendine gitmez, merak etme.','Üretim yukarıda, satış aşağıda. Yolu iyi öğren uşağum!','Müşteriler kalabalık gelur, tezgâhı dolu tut ha!','Usta Bıçak alursan bir balıktan daha çok ekmek çıkar.','Lokanta tabakta servis eder, paket istemez.','İhracata sadece paket gider. Açık ekmek gümrükten geçmez!','Kışın balığı doğrayıp tavada kızartıyoruz. Ekmek arası yine ekmek arası!','Fırını yakarsan ekmeği bakkaldan almazsun, kâr sana kalur.','Acele etme ama yavaş da olma, anladun mi?','TikTokçu görürsen birinin üstüne yürü, hepsi kaçar. Kamera utangaçtur!','Köpek balığı gelursa zıpkının başına koş, korkut onu!','Fırtına çıkarsa kasadaki paraları hemen topla, uçar gider!'];
 const REIS_SEA=['Bahar geldi uşağum! Doğramayı kaldırdum, ızgaraları yaktum.','Yaz geldi, kalabalık başladi! Tezgâhı boş bırakma, sıcakta kimsenin sabrı kalmaz.','Hava soğudi! Izgarayı kaldırdum. Balığı doğrayıp tavada kızartacağuz, bir balıktan bir porsiyon fazla çıkar ha!','Poyraz vuruyi da! Az gelurler ama cömert olurlar.'];
 const QP={
 catch:['Ha bu balık beni gördi, kendini attı!','Oltaya değil, karizmaya geldi uşağum.','Ula bu ne hız? Denizde balık kalmayacak!','Balık da biliyi kimin teknesi iyi.','Bir tane daha! Hamsi olsa ziyafet çekerdük.'],
@@ -196,17 +196,19 @@ const C_HR=['Kemençeden kulağım çınladı!','Ekmek mi yiyeyim, horon mu tepe
 const SH_BITE=['Ula köpek balığı %\'i kaptı! Merak etme, % acıdur, tükürür.','% yutuldi! Sigortası var mıydi acaba?','Köpek balığı %\'i götürdi! Zıpkın sahipsiz kaldı.'];
 const EV={t:150,cur:null,last:'',sayT:0,lost:0};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function evNotify(ic,t,s){toast={ic,t,s,l:4.2,ev:1};sfx('alert');buzz([60,40,60])}
+function evNotify(ic,t,s){toast={ic,t,s,l:4.2,ev:1};EV.ban={ic,t,l:2.6};sfx('alert');setTimeout(()=>sfx('alert'),450);buzz([80,50,80,50,80])}
+function evBanner(t){const e=EV.cur;if(e&&e.k!=='storm'&&!(e.k==='shark'&&e.st!=='come')){const live=(e.k==='tt'||e.k==='horon')?e.a.some(a=>!a.run):1;if(live){const pl=(Math.sin(t/180)+1)/2,a=.18+pl*.22,g=ctx.createRadialGradient(W/2,H/2,H*.32,W/2,H/2,H*.72);g.addColorStop(0,'rgba(229,57,53,0)');g.addColorStop(1,`rgba(229,57,53,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}}
+ const b=EV.ban;if(!b||b.l<=0)return;b.l-=gdt;const k=Math.min(1,b.l*3,(2.6-b.l)*6),sc2=.85+.15*Math.min(1,(2.6-b.l)*5),y=H*.3;ctx.save();ctx.globalAlpha=Math.max(0,k);ctx.translate(W/2,y);ctx.scale(sc2,sc2);ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=16;rr(-160,-46,320,92,22);fs('#e53935');ctx.restore();ctx.save();ctx.globalAlpha=Math.max(0,k);ctx.translate(W/2,y);ctx.scale(sc2,sc2);rr(-160,-46,320,92,22);ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();circ(-112,0,28);fs('#fff');icon(b.ic,-112,0,30,'#e53935');ctx.fillStyle='#fff';ctx.textAlign='left';ctx.font='900 13px system-ui';ctx.fillText('⚠ DİKKAT!',-74,-14);let fz=21;ctx.font='900 '+fz+'px system-ui';while(fz>14&&ctx.measureText(b.t).width>220){fz--;ctx.font='900 '+fz+'px system-ui'}ctx.fillText(b.t,-74,14);ctx.restore();ctx.textAlign='center'}
 function evEligible(){const a=[];if(G.q<4)return a;if(CT.some(c=>c.on))a.push('tt');if(has('fisher')&&harp.some((h,i)=>h.on&&!(h.gone>0)&&!(BIG.on&&BIG.h===i)))a.push('shark');if(has('harp2'))a.push('horon');a.push('storm');const b=a.filter(k=>k!==EV.last);return b.length?b:a}
 function evCounter(){const cs=CT.filter(c=>c.on);return best(cs,c=>c.custs.length+Math.random()*3)}
 function evStart(k){const e={k,life:0,a:[],age:0};EV.last=k;EV.cur=e;EV.sayT=1.2;
  if(k==='tt'){const c=evCounter(),n=CT.filter(c=>c.on).length>1?3:2;e.c=c;e.life=45;
   for(let i=0;i<n;i++){const side=(c.x>200?-1:1)*(i%2?-1:1);e.a.push({x:side>0?430:-30,y:c.y+110+i*26,tx:clamp(c.x+side*(60+i*12),28,372),ty:Math.min(WH-28,c.y+85+i*34),ring:i===1,st:0,col:['#ec407a','#7e57c2','#26c6da'][i],col2:['#ad1457','#4527a0','#00838f'][i]})}
-  evNotify('phone','TikTokçular geldi!',c.n+' önünde çekim var. Üstlerine yürü, kovala!');say('Ula yine bunlar! Müşterilerumi kaçıracaklar, kovala şunları uşağum!',6);reisCD=7}
+  evNotify('phone','TikTokçular geldi!',c.n+' önünde çekim var! Birine değ, hepsi kaçar.');say('Ula yine bunlar! Müşterilerumi kaçıracaklar, kovala şunları uşağum!',6);reisCD=7}
  else if(k==='horon'){const c=evCounter();e.c=c;e.life=40;e.ph=0;
   for(let i=0;i<5;i++)e.a.push({x:200+(i-2)*26,y:WH+30+i*8,j:i,st:0,fem:i%2===1});
   e.a.push({x:c.x>200?400:0,y:c.y+70,kem:1,tx:clamp(c.x+(c.x>200?75:-75),26,374),ty:c.y+72,st:0});
-  evNotify('music','Horon ekibi geldi!','Müşteriler kaçıyor! Oynayanları tek tek kovala.');say('Horon güzel de, burası düğün salonu değil! Dağıt şunları uşağum!',6);reisCD=7}
+  evNotify('music','Horon ekibi geldi!','Müşteriler kaçıyor! Birine değ, hepsi dağılır.');say('Horon güzel de, burası düğün salonu değil! Dağıt şunları uşağum!',6);reisCD=7}
  else if(k==='shark'){const hs=[0,1,2].filter(i=>harp[i].on&&!(harp[i].gone>0)&&!(BIG.on&&BIG.h===i));e.h=pick(hs);e.T=11;e.life=11;e.from=Math.random()<.5?-50:450;e.prog=0;e.st='come';e.snd=0;e.fx=e.from;
   evNotify('shark','Köpek balığı!',FISHN[e.h]+' tehlikede! Zıpkının başına koş, korkut!');say('Ula köpek balığı! '+FISHN[e.h]+'\'in yanına koş, korkut onu!',6);reisCD=7}
  else if(k==='storm'){e.life=24;e.g=2.2;e.fl=1.5;e.flash=0;e.ws=0;
@@ -231,8 +233,8 @@ function evUpdate(dt){CT.forEach(c=>c.dis=1);
    if(e.life<=0){runOff(a,hr?['Düğün başka yerdeymiş!','Kemençeci acıktı, gidiyruk!']:TT_END);a.vx=(a.x<200?-1:1)*180;a.vy=30;return}
    let tx=a.tx,ty=a.ty;if(hr&&!a.kem){tx=clamp(cx+(a.j-2)*26,20,380);ty=Math.min(WH-28,c.y+125)}
    const d=Math.hypot(P.x-a.x,P.y-a.y);
-   if(d<26){runOff(a,hr?HR_RUN:TT_RUN);flo(a.x,a.y-60,'Kovaladın!','#2e7d32');sfx('shoo');buzz(25);G.rep=Math.min(5,G.rep+.02);STAT.chased=(STAT.chased||0)+1;return}
-   if(!hr&&d<80&&a.arr){if(!a.ev){a.ev=1;a.say={t:pick(TT_EV),l:1.8}}a.x=clamp(a.x+(a.x-P.x)/(d||1)*72*dt,22,378);a.y=clamp(a.y+(a.y-P.y)/(d||1)*72*dt,c.y+40,Math.min(WH-22,c.y+200));return}
+   if(d<36){e.a.forEach(b=>{if(!b.run)runOff(b,hr?HR_RUN:TT_RUN)});flo(a.x,a.y-60,'Hepsi kaçtı!','#2e7d32');sfx('shoo');buzz(30);G.rep=Math.min(5,G.rep+.03);STAT.chased=(STAT.chased||0)+1;say(hr?'Aferin uşağum! Horoncular dağıldı, müşteriler rahatladı.':'Aferin! Kamerayı görünce kaçtılar, hepsi.',4);reisCD=5;return}
+   
    const dd=Math.hypot(tx-a.x,ty-a.y);if(dd>2){const sp=a.arr?(hr?160:60):120;a.x+=(tx-a.x)/dd*Math.min(dd,sp*dt);a.y+=(ty-a.y)/dd*Math.min(dd,sp*dt)}else a.arr=1;if(dd<12)a.arr=1});
   if(act){c.dis=hr?2.5:2.2;if(hr)CT.forEach(o=>{if(o!==c&&o.on)o.dis=1.4})}
   if(act&&EV.sayT<=0){EV.sayT=2.6+Math.random();const live=e.a.filter(a=>!a.run);const a=pick(live);a.say={t:pick(hr?HR_SAY:TT_SAY),l:2.4};
@@ -262,14 +264,15 @@ function drawTT(a,t){chibi(a.x,a.y,{c1:a.col,c2:a.col2,hat:'#212121',step:a.arr&
  ctx.save();ctx.translate(px,py);ctx.rotate(.25);rr(-5,-8,10,16,2.5);fs('#263238');rr(-3.5,-6.5,7,12,1.5);fs('#80deea');ctx.restore();
  if(Math.floor(t/400)%2){circ(px+7,py-10,2.6);fs('#e53935')}
  if(a.ring){ctx.strokeStyle='rgba(255,250,220,.95)';ctx.lineWidth=3.2;circ(a.x-16,a.y-50,9);ctx.stroke();ctx.strokeStyle='#90a4ae';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a.x-16,a.y-41);ctx.lineTo(a.x-12,a.y-4);ctx.stroke()}
- if(!a.run)chip(a.x,a.y-74,'● REC','#e53935','#fff');
+ if(!a.run){chip(a.x,a.y-74,'● REC','#e53935','#fff');exMark(a.x,a.y-100,t)}
  if(a.say&&a.say.l>0)bubble(a.x,a.y-(a.run?62:86),a.say.t)}
 function drawDancer(a,t){const sh=a.run?0:Math.sin(t/35+a.j)*1.6,bob=a.run||!a.arr?0:Math.abs(Math.sin(t/130+(a.j||0)*.6))*5;
  if(a.kem){chibi(a.x,a.y,{c1:'#212121',c2:'#37474f',hat:'#212121',step:a.run?a.st:0,dir:-1});if(!a.run){ctx.save();ctx.translate(a.x-2,a.y-4);ctx.rotate(-.2);ctx.beginPath();ctx.ellipse(0,0,5,9,0,0,7);fs('#8d4e2a',INK,1.2);ctx.fillStyle='#5d4037';ctx.fillRect(-1,-18,2,10);ctx.restore();const bw=Math.sin(t/60)*7;ctx.strokeStyle='#d7ccc8';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(a.x-12+bw,a.y-8);ctx.lineTo(a.x+8+bw,a.y-2);ctx.stroke();
   for(let i=0;i<2;i++){const k=((t/900+i*.5)%1);ctx.globalAlpha=1-k;icon('music',a.x+(i?14:-12)+Math.sin(k*6)*4,a.y-50-k*28,13,'#6a1b9a');ctx.globalAlpha=1}}}
  else chibi(a.x+sh,a.y-bob,{c1:a.fem?'#b71c1c':'#212121',c2:a.fem?'#7f0000':'#37474f',hat:a.fem?'#fdd835':'#212121',step:a.run?a.st:0,dir:1});
- if(!a.run&&!a.kem&&!a.fem){ctx.fillStyle='#cfd8dc';ctx.fillRect(a.x+sh-6,a.y-bob-6,12,2)}
+ if(!a.run)exMark(a.x,a.y-(a.kem?96:84),t);if(!a.run&&!a.kem&&!a.fem){ctx.fillStyle='#cfd8dc';ctx.fillRect(a.x+sh-6,a.y-bob-6,12,2)}
  if(a.say&&a.say.l>0)bubble(a.x,a.y-(a.kem?78:64),a.say.t)}
+function exMark(x,y,t){const b=Math.abs(Math.sin(t/160))*5;y-=b;circ(x,y,10);fs('#ffca28','#fff',2.5);ctx.fillStyle='#b71c1c';ctx.font='900 14px system-ui';ctx.textAlign='center';ctx.fillText('!',x,y+5)}
 function drawHoronLinks(e){const ds=e.a.filter(a=>!a.kem&&!a.run&&a.arr).sort((p,q)=>p.x-q.x);ctx.strokeStyle='#ffdcc2';ctx.lineWidth=3;ctx.lineCap='round';for(let i=0;i<ds.length-1;i++){const p=ds[i],q=ds[i+1];if(q.x-p.x>40)continue;ctx.beginPath();ctx.moveTo(p.x+9,p.y-6);ctx.lineTo(q.x-9,q.y-6);ctx.stroke()}ctx.lineCap='butt'}
 function evDrawWorld(t,objs){const e=EV.cur;if(!e)return;
  if(e.k==='tt')e.a.forEach(a=>objs.push({y:a.y,d:()=>drawTT(a,t)}));
@@ -318,7 +321,7 @@ function update(dt){
   }else h.t=Math.max(0,h.t-dt)});
  let acted=false;
  SL.forEach(s=>{if(!s.on)return;if(s.inn>0&&s.out<24){s.t+=dt;s.rot+=dt*(4+G.lv.slice);if(s.t>=S.sliceT){s.t=0;s.inn--;s.out+=S.yield;cook(s)}}
-  if(!acted&&tick&&near(P,s,55)){if(P.carry.includes('f')){rem(P.carry,'f');s.inn++;acted=true;sfx('drop')}else if(s.out>0&&canAdd('s')){let k=0;while(k<3&&s.out>0&&canAdd('s')){s.out--;P.carry.push('s');k++}acted=true;sfx('pop');P.sq=1}}});
+  if(!acted&&tick&&(near(P,s,58)||Math.hypot(P.x-(s.x+53),P.y-(s.y+6))<52)){if(P.carry.includes('f')){rem(P.carry,'f');s.inn++;acted=true;sfx('drop')}else if(s.out>0&&canAdd('s')){let k=0;while(k<3&&s.out>0&&canAdd('s')){s.out--;P.carry.push('s');k++}acted=true;sfx('pop');P.sq=1}}});
  if(has('firin')){firinT-=dt;if(firinT<=0){firinT=1.6;const ss2=SL.filter(z=>z.on),g=ss2[firinI++%ss2.length],T=.9,dx=g.x+40-300,dy=g.y-10-290;parts.push({x:300,y:290,vx:dx/T,vy:(dy-.5*300*T*T)/T,l:T,br:1,r:0})}}
  if(has('packer')){if(PK.inn>0&&PK.out<30){PK.t+=dt;if(PK.t>=S.packT){PK.t=0;PK.inn--;PK.out++}}
   if(!acted&&tick&&near(P,PK,55)){if(P.carry.includes('s')){for(let k=0;k<3&&P.carry.includes('s');k++){rem(P.carry,'s');PK.inn++}acted=true;sfx('drop')}else if(PK.out>0&&canAdd('p')){for(let k=0;k<3&&PK.out>0&&canAdd('p');k++){PK.out--;P.carry.push('p')}acted=true;sfx('pop');P.sq=1}}}
@@ -571,7 +574,7 @@ function draw(t){
  parts.forEach(p=>{p.x+=p.vx*gdt;p.y+=p.vy*gdt;if(!p.fly)p.vy+=(p.wind?60:300)*gdt;p.l-=gdt;ctx.globalAlpha=Math.max(0,Math.min(1,p.l/.6));if(p.fly){const k=1-p.l/.4;p.x=p.sx+(p.tx-p.sx)*k;p.y=p.sy+(p.ty-p.sy)*k-Math.sin(k*Math.PI)*40;p.vx=p.vy=0;bill(p.x,p.y,.6)}else if(p.conf){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot+=gdt*8);ctx.fillStyle=p.c;ctx.fillRect(-3,-2,6,4);ctx.restore()}else if(p.bill)bill(p.x,p.y,.65);else if(p.pb)pbox(p.x,p.y,.7);else if(p.ek)nigiri(p.x,p.y,.6);else if(p.br){ctx.beginPath();ctx.ellipse(p.x,p.y,9,4.5,.2,0,7);fs('#e3a45a',INK,1.1)}else{circ(p.x,p.y,p.r);fs(p.c)}});ctx.globalAlpha=1;parts=parts.filter(p=>p.l>0);
  floats.forEach(f=>{ctx.globalAlpha=Math.max(0,Math.min(1,f.l));ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.lineWidth=3.5;ctx.strokeStyle='#fff';ctx.lineJoin='round';ctx.strokeText(f.t,f.x,f.y);ctx.fillStyle=f.c;ctx.fillText(f.t,f.x,f.y)});ctx.globalAlpha=1;
  ctx.restore();
- ctx.fillStyle=SEASONS[G.sea].tint;ctx.fillRect(0,0,W,H);particlesSeason(t);evDrawScreen(t);drawBuy(t);if(!grainP)grainP=ctx.createPattern(grainC,'repeat');ctx.fillStyle=grainP;ctx.fillRect(0,0,W,H);const vg=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.75);vg.addColorStop(0,'rgba(90,50,30,0)');vg.addColorStop(1,'rgba(90,50,30,.16)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);hud(t);
+ ctx.fillStyle=SEASONS[G.sea].tint;ctx.fillRect(0,0,W,H);particlesSeason(t);evDrawScreen(t);drawBuy(t);if(!grainP)grainP=ctx.createPattern(grainC,'repeat');ctx.fillStyle=grainP;ctx.fillRect(0,0,W,H);const vg=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.75);vg.addColorStop(0,'rgba(90,50,30,0)');vg.addColorStop(1,'rgba(90,50,30,.16)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);evBanner(t);hud(t);
  if(J.on){ctx.globalAlpha=.45;circ(J.ox,J.oy,38);fs('rgba(255,255,255,.35)');const dx=J.x-J.ox,dy=J.y-J.oy,d=Math.min(38,Math.hypot(dx,dy))/(Math.hypot(dx,dy)||1);circ(J.ox+dx*d,J.oy+dy*d,17);fs('#fff');ctx.globalAlpha=1}}
 let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;gdt=dt;if(started)update(dt);draw(t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
 </script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
