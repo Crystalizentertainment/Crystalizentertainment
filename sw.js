@@ -1,6 +1,6 @@
 // Balık Ekmek Reis - service worker
 // Önce internetten en yeni sürümü dener; internet yoksa kayıtlı sürümle çalışır.
-const C='reis-cache-v16';
+const C='reis-cache-v17';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
