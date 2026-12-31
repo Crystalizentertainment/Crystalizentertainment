@@ -32,7 +32,7 @@ canvas{display:block;position:fixed;left:0;top:0}
 .row.lk .ic img{filter:grayscale(.5);opacity:.75}.tx span{background:#f3e5f5;color:#7e57c2!important;border-radius:8px;padding:1px 6px}
 #upbox{z-index:11}#uprows .row{margin:8px 0} .rs{display:block;margin:10px auto 0;background:none;border:0;color:#bcaaa4;text-decoration:underline;font-size:.78em}</style></head>
 <body><canvas id="c"></canvas><div id="rot" hidden>📱 Telefonu dik tut uşağum,<br>tekne yan yatmasun!</div>
-<div id="title" class="ov tt"><div class="box tbox"><div class="logo">Balık Ekmek<br><span>REİS</span></div><p class="tag">Kıyıda tek bir zıpkınla başla.<br>Küçük tekneni koca bir işletmeye çevir.</p><button class="cl sec" id="lkopen" type="button">Karakter ve Kıyafetler</button><div id="chs"></div><button class="cl big" id="start" type="button">Oltayı At</button><button class="rs" id="rst2" type="button">İlerlemeyi sıfırla</button><p class="ver">Sürüm 22</p></div></div>
+<div id="title" class="ov tt"><div class="box tbox"><div class="logo">Balık Ekmek<br><span>REİS</span></div><p class="tag">Kıyıda tek bir zıpkınla başla.<br>Küçük tekneni koca bir işletmeye çevir.</p><button class="cl sec" id="lkopen" type="button">Karakter ve Kıyafetler</button><div id="chs"></div><button class="cl big" id="start" type="button">Oltayı At</button><button class="rs" id="rst2" type="button">İlerlemeyi sıfırla</button><p class="ver">Sürüm 23</p></div></div>
 <div id="panel" class="ov" hidden><div class="box"><h3>Menü</h3><div class="m" id="pm"></div><div id="list" style="display:none"></div><button class="mrow" id="lkopen2" type="button"><span>Karakter ve kıyafetler</span><i id="lkbadge" hidden>!</i></button><button class="mrow" id="snd" type="button">Ses ve titreşim: Açık</button><button class="mrow" id="chap" type="button">Bölüm seç</button><button class="mrow danger" id="rst" type="button">İlerlemeyi sıfırla</button><button class="cl" id="pclose" type="button">Kapat</button></div></div>
 <div id="look" class="ov" hidden style="z-index:14"><div class="box"><h3>Karakter</h3><canvas id="lkc" width="240" height="240" style="position:static;width:120px;height:120px;display:block;margin:0 auto"></canvas><div id="gsel"><button type="button" data-g="m">Erkek</button><button type="button" data-g="f">Kadın</button></div><div class="m" id="lkm"></div><div id="lkl"></div><button class="cl" id="lkclose" type="button">Kapat</button><button class="rs" id="lkrest" type="button">Satın alımları geri yükle</button></div></div>
 <div id="msg" class="ov" hidden style="z-index:15"><div class="box" style="text-align:center"><h3 id="mt"></h3><p id="mb"></p><button class="cl" id="mclose" type="button">Tamam</button></div></div>
@@ -89,17 +89,17 @@ const cost=u=>Math.round(u.b*Math.pow(u.m,G.lv[u.k]));
  function workerUpgrade(){if(!has('carF')||G.lv.worker>=39||G.money<workerPrice())return;G.money-=workerPrice();G.lv.worker++;if((G.lv.worker+1)%5===0)toast={ic:'cart',t:WN()+' Lv.'+(G.lv.worker+1)+'!',s:'Taşıma daha hızlı!',l:3};save();sfx('buy')}
 const PADS=[
 {id:'sl1',x:90,y:310,cost:55,ic:'⚙️',get lb(){return G.sea>=2?'Doğrama Makinesi':'Izgara'}},
-{id:'fisher',x:105,y:228,cost:220,ic:'🎣',get lb(){return 'Balıkçı '+FISHN[0]}},
+{id:'fisher',x:105,y:252,cost:220,ic:'🎣',get lb(){return 'Balıkçı '+FISHN[0]}},
 {id:'sl2',x:90,y:410,cost:1400,ic:'⚙️',get lb(){return G.sea>=2?'2. Doğrama':'2. Izgara'}},
 {id:'carF',x:46,y:588,cost:650,ic:'🧑‍🔧',lb:'Balık Taşıyıcı'},
 {id:'carS',x:356,y:588,cost:1800,ic:'🧑‍🍳',lb:'Servis Elemanı'},
 {id:'cashier',x:200,y:700,cost:2400,ic:'💼',lb:'Kasiyer'},
 {id:'harp2',x:295,y:178,cost:3800,ic:'🔱',lb:'2. Zıpkın'},
-{id:'fish2',x:295,y:228,cost:4700,ic:'🎣',get lb(){return 'Balıkçı '+FISHN[1]}},
+{id:'fish2',x:295,y:252,cost:4700,ic:'🎣',get lb(){return 'Balıkçı '+FISHN[1]}},
 {id:'z1',x:350,y:520,cost:4500,ic:'🏞️',lb:'Boğaz x3$'},
 {id:'sl3',x:90,y:510,cost:11500,ic:'⚙️',get lb(){return G.sea>=2?'3. Doğrama':'3. Izgara'}},
 {id:'harp3',x:200,y:178,cost:17500,ic:'🔱',lb:'3. Zıpkın'},
-{id:'fish3',x:200,y:228,cost:22000,ic:'🎣',get lb(){return 'Balıkçı '+FISHN[2]}},
+{id:'fish3',x:200,y:252,cost:22000,ic:'🎣',get lb(){return 'Balıkçı '+FISHN[2]}},
 {id:'ct2',x:290,y:790,cost:33000,ic:'🍽️',lb:'Lokanta x1.6$'},
 {id:'z2',x:350,y:520,cost:120000,ic:'🌊',lb:'Karadeniz x8$'},
 {id:'ct3',x:200,y:1300,cost:600000,ic:'✈️',lb:'İhracat Ofisi x2.5$'},
@@ -186,7 +186,7 @@ const UPY=590;
 const gl=m=>(m.lv||0)+1;
 const upgradePads=()=>{const a=[];
  SL.forEach((m,i)=>{if(m.on&&m.lv<39){const n=m.lv+1,cap2=5+Math.floor(n*.8)+Math.floor(n/5)*2,y2=yieldOf({lv:n})>yieldOf(m);a.push({id:'up_sl'+i+'_'+m.lv,x:212,y:m.y,cost:grillPrice(m),lb:(G.sea>=2?'Doğrama ':'Izgara ')+(i+1)+' • Lv.'+(m.lv+1)+' → '+(m.lv+2),fx:(cap2>grillCap(m)?'Kapasite '+grillCap(m)+' → '+cap2+' balık, ':'')+'%3 hızlı pişirir'+(y2?', +1 ekmek!':''),lv:m.lv+1,up:'grill',idx:i})}});
- harp.forEach((h,i)=>{if(h.on&&(i===0?has('fisher'):has('fish'+(i+1)))&&h.lv<39)a.push({id:'up_fish'+i+'_'+h.lv,x:h.x,y:228,cost:fisherPrice(h),lb:'Balıkçı '+FISHN[i]+' • Lv.'+(h.lv+1)+' → '+(h.lv+2),fx:'Balık tutma '+autoT(h).toFixed(1)+' → '+autoT({lv:h.lv+1}).toFixed(1)+' sn',lv:h.lv+1,up:'fisher',idx:i})});
+ harp.forEach((h,i)=>{if(h.on&&(i===0?has('fisher'):has('fish'+(i+1)))&&h.lv<39)a.push({id:'up_fish'+i+'_'+h.lv,x:h.x,y:252,cost:fisherPrice(h),lb:'Balıkçı '+FISHN[i]+' • Lv.'+(h.lv+1)+' → '+(h.lv+2),fx:'Balık tutma '+autoT(h).toFixed(1)+' → '+autoT({lv:h.lv+1}).toFixed(1)+' sn',lv:h.lv+1,up:'fisher',idx:i})});
  if(has('carF')&&G.lv.worker<39){const l=G.lv.worker,c1=workerCap(l),c2=workerCap(l+1);a.push({id:'up_worker_'+l,x:46,y:UPY,cost:workerPrice(),lb:WN()+' • Lv.'+(l+1)+' → '+(l+2),fx:'Yürüme hızı %'+Math.round(workerSpd(l)/34*100)+' → %'+Math.round(workerSpd(l+1)/34*100)+(c2>c1?', taşıma '+c1+' → '+c2:''),lv:l+1,up:'worker'})}
  const places={cap:[34,250],taste:[366,250],cust:[366,370]},gate={cap:()=>G.sold>=6,taste:()=>G.sold>=40,cust:()=>has('carS')};
  const fxs={cap:l=>'Taşıma '+(5+3*l)+' → '+(5+3*(l+1))+' balık'+(l<15?', yürüme +%4':''),taste:l=>'Ekmek fiyatı x'+Math.pow(1.2,l).toFixed(2)+' → x'+Math.pow(1.2,l+1).toFixed(2),cust:l=>'Kuyruk '+Math.min(14,8+2*l)+' → '+Math.min(14,8+2*(l+1))+' kişi, daha sık müşteri'};
@@ -559,7 +559,7 @@ function update(dt){
   if(d>30){const sp=n.kind==='f'?workerSpd(G.lv.worker):90;n.x+=(tgt.x-n.x)/d*sp*dt;n.y+=(ty-n.y)/d*sp*dt}
   else if(tick){if(n.go){if(n.kind==='f'){if(tgt.inn<grillCap(tgt)){n.carry.pop();tgt.inn++}}else{for(let k=0;k<2&&n.carry.length&&(tgt===PK||tgt.raw+tgt.box<40);k++){const it=n.carry.pop();if(tgt===PK)PK.inn++;else if(it==='p')tgt.box++;else tgt.raw++}}}
    else if(n.carry.length<cc){if(n.kind==='f'&&tgt.stock>0&&ss.some(s=>s.inn<grillCap(s))){tgt.stock--;n.carry.push('f')}else if(n.kind==='s'&&tgt.out>0){for(let k=0;k<2&&tgt.out>0&&n.carry.length<cc;k++){tgt.out--;n.carry.push(tgt===PK?'p':'s')}}}}});
- {const cands=visiblePads().concat(upgradePads(),MACH.filter(p=>!has(p.id)&&machOK(p)),nextExp()?[nextExp()]:[]);let bd=1e9;nearPad=null;cands.forEach(p=>{const r=p.up?32:p.id[0]==='e'&&p.id[1]==='x'?55:42,d=Math.hypot(P.x-p.x,P.y-p.y);if(d<r&&d<bd){bd=d;nearPad=p}});labelPad=null;{let b2=1e9;cands.concat(tutOn()?[]:lockedFish()).forEach(p=>{const d=Math.hypot(P.x-p.x,P.y-p.y);if(d<95&&d<b2){b2=d;labelPad=p}})}
+ {const cands=visiblePads().concat(upgradePads(),MACH.filter(p=>!has(p.id)&&machOK(p)),nextExp()?[nextExp()]:[]);let bd=1e9;nearPad=null;cands.forEach(p=>{const r=p.up?32:p.id[0]==='e'&&p.id[1]==='x'?55:42,d=Math.hypot(P.x-p.x,P.y-p.y);if(d<r&&d<bd){bd=d;nearPad=p}});labelPad=null;{let b2=1e9;cands.concat(tutOn()?[]:lockedFish()).forEach(p=>{const d=Math.hypot(P.x-p.x,P.y-p.y);if(d<(p.up?52:70)&&d<b2){b2=d;labelPad=p}})}
  if(PAY){const p=PAY.p;if(!nearPad||nearPad.id!==p.id||has(p.id)){PAY=null}else{const pd=G.paid[p.id]||0,step=Math.max(1,Math.ceil(PAY.total*dt/.75)),a=Math.min(step,PAY.total-PAY.done,Math.floor(G.money),p.cost-pd);
   if(a>0){G.paid[p.id]=pd+a;G.money-=a;PAY.done+=a;PAY.ft-=dt;if(PAY.ft<=0){PAY.ft=.06;parts.push({fly:1,sx:P.x,sy:P.y-40,tx:p.x,ty:p.y,x:P.x,y:P.y,l:.4,r:0});sfx('tick')}}
   if(G.paid[p.id]>=p.cost){PAY=null;buy(p)}else if(a<=0||PAY.done>=PAY.total){PAY=null;save()}}}}
@@ -815,7 +815,7 @@ function drawLockedPad(p,t){const x=p.x,y=p.y;ctx.save();ctx.globalAlpha=.8;rr(x
 function drawLabel(){const p=labelPad;if(!p)return;const half=p.up?25:MACH.includes(p)?24:(p.id[0]==='e'&&p.id[1]==='x')?26:28;
  const title=(p.up?p.lb:(typeof p.lb==='string'?p.lb:p.lb))||'',lk=p.req&&!has(p.id)&&!GATE[p.id]();const tt=lk?title+' (kilitli)':title,sub=p.up?p.fx:lk?p.req:(p.d||DESC[p.id]||'');
  ctx.textAlign='center';ctx.font='800 11.5px system-ui';const w1=ctx.measureText(tt).width;let f2=10;ctx.font='600 '+f2+'px system-ui';let w2=sub?ctx.measureText(sub).width:0;while(w2>W-34&&f2>8){f2-=.5;ctx.font='600 '+f2+'px system-ui';w2=ctx.measureText(sub).width}
- const w=Math.min(W-12,Math.max(w1,w2)+20),h=sub?36:22,lx=Math.min(W-6-w/2,Math.max(6+w/2,p.x)),ly=p.y-half-6-h;
+ const w=Math.min(W-12,Math.max(w1,w2)+20),h=sub?36:22,lx=Math.min(W-6-w/2,Math.max(6+w/2,p.x)),ly=p.y<300?p.y+half+6:p.y-half-6-h;
  pill(lx-w/2,ly,w,h,'rgba(255,255,255,.97)');ctx.fillStyle='#37474f';ctx.font='800 11.5px system-ui';ctx.fillText(tt,lx,ly+15);if(sub){ctx.font='600 '+f2+'px system-ui';ctx.fillStyle='#6d4c41';ctx.fillText(sub,lx,ly+29)}}
 function drawBuy(t){if(!nearPad)return;const p=nearPad,rem=p.cost-(G.paid[p.id]||0),m=Math.floor(G.money),ok=m>=1,full=m>=rem,b=BUY,pl=(Math.sin(t/200)+1)/2;
  const ico=PICO[p.id]||p.ico||'arrow';ctx.save();ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;rr(b.x,b.y,b.w,b.h,20);
